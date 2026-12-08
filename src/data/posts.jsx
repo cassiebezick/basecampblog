@@ -3797,6 +3797,111 @@ export const postsData = [
 
 
 
+  {
+    id: 17,
+    mileMarker: 16,
+    category: "PROJECTS",
+    title: "What I Learned About Making a Homepage Lighter",
+    excerpt:
+      "What a 1.79 MB hero image taught me about responsive images, WebP compression, lazy loading, and self-hosted fonts.",
+    image: blogimageresponsive,
+    elevation: "1,300 ft",
+    readTime: "4 MIN READ",
+    comments: 0,
+    featured: false,
+    date: "December 8, 2026",
+    slug: "making-a-homepage-lighter",
+    content: [
+      {
+        type: "paragraph",
+        text: "I expected the Calico Media homepage to get lighter after I updated its responsive images. Then I checked Chrome DevTools and saw the reported page weight go from 2.6 MB to 2.8 MB. That sent me back to the Network tab to see which files the browser was actually downloading.",
+      },
+      {
+        type: "paragraph",
+        text: "Working through that question taught me how responsive images, compression, lazy loading, and self-hosted fonts each affect what visitors download.",
+      },
+      {
+        type: "heading",
+        id: "resize-images",
+        text: "Resize images for the space they occupy",
+      },
+      {
+        type: "paragraph",
+        text: "The original hero image was 3600 pixels wide and about 2.78 MB. I had already made two smaller versions, one 575 pixels wide and one 1000 pixels wide. Giving the browser both versions meant it could choose a file based on how the hero actually displays.",
+      },
+      {
+        type: "paragraph",
+        text: "It took me a while to understand how the three attributes work together.",
+      },
+      {
+        type: "list",
+        items: [
+          "src points to the fallback image. I can use an optimized version here so the fallback is lightweight too.",
+          "srcset lists the available files and their actual widths. A 575w label means the file itself is 575 pixels wide.",
+          "sizes describes how wide the image is expected to appear at different viewport widths. The browser uses that estimate and the screen’s pixel density to choose a candidate.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "I had swapped the hero’s 575w and 1000w labels, so the browser was choosing based on incorrect information. I also learned that sizes needs to follow the CSS layout. A playbook card that takes up about a third of the grid on desktop needs a different estimate from a hero image that takes up much of the row.",
+      },
+      {
+        type: "heading",
+        id: "compress-images",
+        text: "Compress the resized files",
+      },
+      {
+        type: "paragraph",
+        text: "My biggest surprise was that the 1000-pixel desktop hero was still 1.79 MB. I’d resized it and exported it as a PNG, and there was still room to save bytes with a separate compression pass.",
+      },
+      {
+        type: "paragraph",
+        text: "I learned how to use Squoosh to export the same image as WebP, keeping the dimensions and adjusting the quality setting. Starting around quality 80 gives me a place to compare the preview and the file size. I can zoom in on the details that matter and lower the quality a little if the image still looks good.",
+      },
+      {
+        type: "paragraph",
+        text: "Once I export both widths, I can swap the paths in src and srcset. If the widths stay the same, the 575w and 1000w labels stay the same too. Resizing changes how many pixels are in the image. Compression changes how many bytes it takes to store them.",
+      },
+      {
+        type: "heading",
+        id: "lazy-load-images",
+        text: "Lazy-load images farther down the page",
+      },
+      {
+        type: "paragraph",
+        text: "I added loading=\"lazy\" to images in the feature rows, playbook cards, and workshop section. That lets the browser defer those requests until the images are near the viewport. The hero loads normally because it’s visible as soon as someone opens the page.",
+      },
+      {
+        type: "paragraph",
+        text: "A capture taken right after a reload can include fewer images than a capture taken after scrolling to the footer. I now keep scrolling consistent when I compare before and after measurements.",
+      },
+      {
+        type: "heading",
+        id: "self-host-woff2-fonts",
+        text: "Use WOFF2 for self-hosted fonts",
+      },
+      {
+        type: "paragraph",
+        text: "I moved Inter into the project and loaded the regular and bold weights with @font-face. When I checked the files, the two TTFs added up to about 687 KB. That was a substantial part of the page for just two font weights.",
+      },
+      {
+        type: "paragraph",
+        text: "I learned that I can convert those same files to WOFF2, a compressed format for web fonts, and update the src in each @font-face rule. The regular weight still maps to 400 and the bold weight still maps to 700. In DevTools, the Font filter lets me verify which files loaded and compare their sizes.",
+      },
+      {
+        type: "heading",
+        id: "measure-network-requests",
+        text: "Measure what the browser actually loads",
+      },
+      {
+        type: "paragraph",
+        text: "Now I open DevTools → Network, disable the cache, and reload at the viewport width I want to test. I keep the viewport and scrolling consistent between runs, sort the requests by size, and start with the largest file. When I’m testing a responsive image, I can inspect it and check currentSrc to see exactly which version the browser chose.",
+      },
+      {
+        type: "paragraph",
+        text: "I used to think that exporting a smaller image was enough to call it optimized. Seeing a 1.79 MB resized hero in the repo changed what I check. Now I look at the exported file’s size, confirm that the browser requests it where I expect, and compare the bytes transferred before and after the change.",
+      },
+    ]
 
 
 
@@ -3807,6 +3912,5 @@ export const postsData = [
 
 
 
-
-
-];
+    },
+  ]
