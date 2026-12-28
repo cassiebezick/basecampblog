@@ -17,6 +17,11 @@ import blogimagetrailbridge from "../assets/blogimagetrailbridge.png";
 import bloglandscapeimage1 from "../assets/bloglandscapeimage1.png";
 import bloglandscape2 from "../assets/bloglandscape2.png";
 import mountainmovie from "../assets/mountainmovieblog.png";
+import alpinedawnriver from "../assets/alpinedawnriver.png";
+import cabinmailbox from "../assets/cabinmailbox.png";
+import clocksoutofsync from "../assets/clocksoutofsync.png";
+import gatetrailmountains from "../assets/gatetrailmountains.png";
+import trailthrumountains from "../assets/trailthrumountains.png";
 
 
 export const postsData = [
@@ -3913,4 +3918,489 @@ export const postsData = [
 
 
     },
-  ]
+  {
+    id: 18,
+    mileMarker: 17,
+    category: "PROJECTS",
+    title: "What a Contact Form Taught Me About Spam Prevention",
+    excerpt: "How a hidden honeypot field, a timing check, and server-side validation can help reduce automated contact form submissions.",
+    image: cabinmailbox,
+    imageAlt: "React search results on a desktop monitor in a cozy cabin overlooking Alaskan mountains.",
+    elevation: "1,350 ft",
+    readTime: "3 MIN READ",
+    comments: 0,
+    featured: false,
+    date: "December 28, 2026",
+    slug: "contact-form-spam-prevention",
+    content: [
+      {
+        type: "paragraph",
+        text: "I used to think about contact forms mostly from the front end: how the inputs looked, whether required fields worked, and what happened when someone clicked Submit. One of my Calico Media assignments pushed me to think about what happens after the form reaches the server."
+      },
+      {
+        type: "paragraph",
+        text: "The task was to add two simple, unobtrusive checks to an existing contact form. The goal was to reduce automated spam without adding another step for legitimate visitors."
+      },
+      {
+        type: "heading",
+        id: "a-field-that-people-never-need-to-fill-in",
+        text: "A field that people never need to fill in"
+      },
+      {
+        type: "paragraph",
+        text: "The first technique was a honeypot. I added an ordinary text input named businessWebsite and hid it with CSS. The field was not part of the information the form actually needed."
+      },
+      {
+        type: "paragraph",
+        text: "Some automated bots fill in every input they find. If the honeypot contains a value when a submission arrives, the server can treat that as a sign of possible spam. A real visitor should not encounter the field during normal use."
+      },
+      {
+        type: "paragraph",
+        text: "I also learned to think about keyboard navigation when hiding an input. Setting tabindex to -1 removes a field from the normal tab order, but a complete implementation also needs to keep the hidden control out of the way of assistive technology and autofill."
+      },
+      {
+        type: "heading",
+        id: "measuring-how-long-the-form-takes",
+        text: "Measuring how long the form takes"
+      },
+      {
+        type: "paragraph",
+        text: "The second check used Date.now(), which returns the current time in milliseconds. I recorded a timestamp when the form loaded, included it in the submitted data, and compared it with the current time on the server."
+      },
+      {
+        type: "paragraph",
+        text: "The assignment used a threshold of 3,000 milliseconds. If the form arrived in less than three seconds, or the timestamp was invalid, the server discarded it before the normal submission handler."
+      },
+      {
+        type: "paragraph",
+        text: "The timestamp is supplied by the browser, so it is not proof of a human visitor. A bot can forge it, and a fast legitimate submission could be flagged. I now understand why this is a heuristic rather than a security guarantee."
+      },
+      {
+        type: "heading",
+        id: "why-the-checks-belong-on-the-server",
+        text: "Why the checks belong on the server"
+      },
+      {
+        type: "paragraph",
+        text: "Anything running in the browser can be bypassed. Keeping the actual decision on the Express server means the same rules apply even when a request is sent directly to the endpoint."
+      },
+      {
+        type: "paragraph",
+        text: "The checks also happen before the support notification or submission record is created. Returning the normal success response for a discarded submission avoids revealing which spam check was triggered."
+      },
+      {
+        type: "heading",
+        id: "what-i-m-taking-forward",
+        text: "What I’m taking forward"
+      },
+      {
+        type: "paragraph",
+        text: "My biggest lesson was that a contact form is more than its interface. It has a client, a request, a server, and a decision about whether to accept the data."
+      },
+      {
+        type: "paragraph",
+        text: "In a future project, I would test a normal submission, a filled honeypot, a missing timestamp, and a submission that arrives too quickly. I would keep these checks separate from real input validation and consider rate limiting if abuse continued."
+      }
+    ]
+  },
+  {
+    id: 19,
+    mileMarker: 18,
+    category: "PROJECTS",
+    title: "Making React Dialogs More Accessible with Focus Management",
+    excerpt: "What fixing a misplaced keyboard focus taught me about useRef, useEffect cleanup, and accessible React interfaces.",
+    image: gatetrailmountains,
+    imageAlt: "React project setup guide cover",
+    elevation: "1,400 ft",
+    readTime: "3 MIN READ",
+    comments: 0,
+    featured: false,
+    date: "December 28, 2026",
+    slug: "react-dialog-focus-management",
+    content: [
+      {
+        type: "paragraph",
+        text: "My first assignment in the Calico dashboard was a small accessibility bug in the Edit plan dialog. The dialog opened and closed, but focus did not reliably return to the button that originally opened it."
+      },
+      {
+        type: "paragraph",
+        text: "For someone navigating with a keyboard, that seemingly small detail can be disorienting. A dialog should not leave a visitor searching for their place in the page."
+      },
+      {
+        type: "heading",
+        id: "understanding-browser-focus",
+        text: "Understanding browser focus"
+      },
+      {
+        type: "paragraph",
+        text: "Focus tells the browser which element is currently receiving keyboard interaction. Pressing Tab moves focus, and document.activeElement identifies the element that currently has it."
+      },
+      {
+        type: "paragraph",
+        text: "When an Edit plan button opens a dialog, I need to remember that button before moving focus into the dialog. If I capture the active element afterward, I might accidentally remember something inside the dialog instead."
+      },
+      {
+        type: "heading",
+        id: "remembering-a-dom-element-with-useref",
+        text: "Remembering a DOM element with useRef"
+      },
+      {
+        type: "paragraph",
+        text: "React's useRef gives me a container whose .current value persists across renders. Unlike updating state, assigning to a ref does not request a render."
+      },
+      {
+        type: "paragraph",
+        text: "For this task, the value I wanted to remember was a DOM element rather than something displayed on the screen. Storing the previously focused element in a ref made sense."
+      },
+      {
+        type: "paragraph",
+        text: "Calling .focus() on that element later returns keyboard focus to it. Optional chaining, as in previousFocus.current?.focus(), avoids trying to call the method when no element was stored."
+      },
+      {
+        type: "heading",
+        id: "understanding-the-lifecycle-of-an-effect",
+        text: "Understanding the lifecycle of an effect"
+      },
+      {
+        type: "paragraph",
+        text: "The other important concept was useEffect cleanup. An effect with isOpen as a dependency can respond to the dialog opening or closing. When it opens, the effect can remember the trigger and set the appropriate initial focus inside the dialog."
+      },
+      {
+        type: "paragraph",
+        text: "A cleanup function runs before the effect runs again with changed dependencies and when the component unmounts. That gives React a place to restore focus when the dialog closes, instead of duplicating the same operation in every close handler."
+      },
+      {
+        type: "heading",
+        id: "testing-more-than-the-close-button",
+        text: "Testing more than the close button"
+      },
+      {
+        type: "paragraph",
+        text: "The assignment required the same focus behavior for five ways of closing the dialog: Escape, the × button, Cancel, clicking outside, and Save changes."
+      },
+      {
+        type: "paragraph",
+        text: "I learned to test the interaction with the keyboard in addition to the mouse. Saving changes might also be asynchronous, so focus should return when the dialog actually closes, not simply when the user starts saving."
+      },
+      {
+        type: "heading",
+        id: "what-i-m-taking-forward",
+        text: "What I’m taking forward"
+      },
+      {
+        type: "paragraph",
+        text: "This exercise changed what I consider a finished component. Appearance is only one part of the experience. A well-designed dialog also needs sensible initial focus, keyboard behavior, and a predictable way back to the rest of the page."
+      },
+      {
+        type: "paragraph",
+        text: "Rather than replacing the existing dialog, I could fix a specific behavior inside the shared component. That is a lesson I can apply to other accessibility improvements in an existing codebase."
+      }
+    ]
+  },
+  {
+    id: 20,
+    mileMarker: 19,
+    category: "PROJECTS",
+    title: "Debugging Stale Data in React: Lessons from useEffect",
+    excerpt: "How a customer list that showed outdated plans helped me understand dependency arrays, asynchronous requests, and keeping the interface in sync.",
+    image: clocksoutofsync,
+    imageAlt: "laptop and notebook with mountain backdrop",
+    elevation: "1,450 ft",
+    readTime: "4 MIN READ",
+    comments: 0,
+    featured: false,
+    date: "December 28, 2026",
+    slug: "react-stale-data-useeffect",
+    content: [
+      {
+        type: "paragraph",
+        text: "A second Calico dashboard assignment involved a customer list that showed old plan information after an edit. The screen also flashed during loading, and the API logs showed repeated requests."
+      },
+      {
+        type: "paragraph",
+        text: "I had used useEffect to fetch data in several projects before this assignment. This time I needed to look much more closely at when the effect ran, what triggered it, and how a response made its way back into React state."
+      },
+      {
+        type: "heading",
+        id: "a-dependency-array-is-a-schedule-for-synchronization",
+        text: "A dependency array is a schedule for synchronization"
+      },
+      {
+        type: "paragraph",
+        text: "An effect does not automatically know which values should make it run again. React compares the dependencies I provide and uses those values to determine when the effect needs to synchronize again."
+      },
+      {
+        type: "paragraph",
+        text: "An effect without a dependency array runs after each committed render. An empty array generally means the effect runs on mount, while an array containing customerId makes it run on mount and when customerId changes. Development Strict Mode can also perform an extra setup and cleanup cycle."
+      },
+      {
+        type: "paragraph",
+        text: "I learned not to treat an empty array as a quick fix for duplicate requests. The dependencies need to represent the values the effect actually uses."
+      },
+      {
+        type: "heading",
+        id: "saving-information-is-not-the-same-as-displaying-it",
+        text: "Saving information is not the same as displaying it"
+      },
+      {
+        type: "paragraph",
+        text: "When a customer changes plans, there are two separate pieces of work. First, the new information has to be saved successfully. Then the React interface needs to reflect the saved result."
+      },
+      {
+        type: "paragraph",
+        text: "If the selected customer ID stays the same, an effect that only depends on that ID will not automatically fetch the new plan. The interface may still hold its original data."
+      },
+      {
+        type: "paragraph",
+        text: "Depending on the application's design, I can update local state from the successful server response or explicitly reload the affected data. The important part is making sure the UI and the source of truth agree, instead of assuming the edit will cause a separate list to refresh."
+      },
+      {
+        type: "heading",
+        id: "when-requests-finish-in-the-wrong-order",
+        text: "When requests finish in the wrong order"
+      },
+      {
+        type: "paragraph",
+        text: "One of the most useful concepts I learned was a race condition. Imagine selecting Alice and then quickly selecting Bob. Alice's request might take longer and finish after Bob's request, even though it started first."
+      },
+      {
+        type: "paragraph",
+        text: "If both responses are allowed to update the same state, Alice's late response can overwrite Bob's information."
+      },
+      {
+        type: "paragraph",
+        text: "An effect cleanup can mark the earlier request as outdated, for example by setting an ignore flag. The response checks that flag before updating state. Another option, where supported, is AbortController to cancel the obsolete request. The goal is to prevent a response for an old selection from replacing current data."
+      },
+      {
+        type: "heading",
+        id: "loading-without-unnecessary-flashes",
+        text: "Loading without unnecessary flashes"
+      },
+      {
+        type: "paragraph",
+        text: "I also learned to distinguish initial loading from refreshing data that is already on screen. If every unrelated render starts another request and resets the loading state, a working list can disappear and reappear."
+      },
+      {
+        type: "paragraph",
+        text: "Using meaningful dependencies, keeping existing information visible when appropriate, and only refreshing when necessary can make the experience less disruptive."
+      },
+      {
+        type: "heading",
+        id: "what-i-m-taking-forward",
+        text: "What I’m taking forward"
+      },
+      {
+        type: "paragraph",
+        text: "I now approach a stale-data bug by tracing the sequence: what triggers the request, which data is saved, which state updates, and whether an older response can arrive later."
+      },
+      {
+        type: "paragraph",
+        text: "This was an important step in understanding React as more than a way to build components. It is also a way to coordinate changing information over time."
+      }
+    ]
+  },
+  {
+    id: 21,
+    mileMarker: 20,
+    category: "PROJECTS",
+    title: "Cleaning Up Dead Code Without Breaking an Application",
+    excerpt: "What a dashboard cleanup assignment taught me about dependency tracing, unused packages, safe refactoring, and measuring bundle size.",
+    image: trailthrumountains,
+    imageAlt: "Mountain trail bridge used as the cover for my Twitter clone learning notes",
+    elevation: "1,500 ft",
+    readTime: "3 MIN READ",
+    comments: 0,
+    featured: false,
+    date: "December 28, 2026",
+    slug: "cleaning-up-dead-code",
+    content: [
+      {
+        type: "paragraph",
+        text: "One of the Calico dashboard assignments started with a list of files and npm packages that an automated scan suspected were unused. The codebase had gone through several design changes, and some pieces had been left behind."
+      },
+      {
+        type: "paragraph",
+        text: "The assignment was not to delete everything on the list. It was to verify what the application still needed, remove only what was genuinely unused, and leave the existing features working."
+      },
+      {
+        type: "heading",
+        id: "what-counts-as-dead-code",
+        text: "What counts as dead code?"
+      },
+      {
+        type: "paragraph",
+        text: "Dead code is code that no longer participates in the application's behavior. It can include abandoned components, unused helpers, outdated styles, or packages left over from an earlier implementation."
+      },
+      {
+        type: "paragraph",
+        text: "A file that looks unused in a sidebar is not necessarily safe to remove. It could be referenced by a route, re-exported from an index file, dynamically imported, or used by a build configuration."
+      },
+      {
+        type: "paragraph",
+        text: "I learned to treat an automated scan as a starting point for investigation rather than a final answer."
+      },
+      {
+        type: "heading",
+        id: "following-the-references-before-deleting",
+        text: "Following the references before deleting"
+      },
+      {
+        type: "paragraph",
+        text: "My approach to a suspected unused file is to search for its name, check its exports and imports, and follow those references through the project. A component imported only by another abandoned component may be part of an entire unused branch of code."
+      },
+      {
+        type: "paragraph",
+        text: "Packages need a similar check. I look for imports, build scripts, configuration files, and indirect usage before deciding whether a dependency belongs in package.json. A package can be necessary for development or building even when it never appears in a React component."
+      },
+      {
+        type: "paragraph",
+        text: "Using npm uninstall for an obsolete direct dependency also keeps the manifest and lockfile consistent."
+      },
+      {
+        type: "heading",
+        id: "understanding-the-build-size",
+        text: "Understanding the build size"
+      },
+      {
+        type: "paragraph",
+        text: "Before this assignment, I paid more attention to the amount of code in my editor than the amount of JavaScript shipped to the browser. I learned that a production build can help reveal the cost of the application from a different perspective."
+      },
+      {
+        type: "paragraph",
+        text: "The cleanup assignment gave me a reason to compare build output. But a fair comparison needs the same build mode and the same size metric. Raw file size, gzip size, total output, and a single JavaScript chunk are not interchangeable."
+      },
+      {
+        type: "paragraph",
+        text: "Removing an unused file may not reduce the production bundle if the bundler was already excluding it. It can still make the project easier to navigate and maintain."
+      },
+      {
+        type: "heading",
+        id: "why-small-verifiable-changes-matter",
+        text: "Why small, verifiable changes matter"
+      },
+      {
+        type: "paragraph",
+        text: "After removing code, I want to run the build and check the relevant screens and interactions. I also want to review the Git diff so I can explain precisely what changed and why."
+      },
+      {
+        type: "paragraph",
+        text: "I completed this cleanup on a dedicated branch, had the work reviewed, and merged it. That workflow was a reminder that improving an existing project involves communicating the reasoning behind the changes as well as writing code."
+      },
+      {
+        type: "heading",
+        id: "what-i-m-taking-forward",
+        text: "What I’m taking forward"
+      },
+      {
+        type: "paragraph",
+        text: "I am learning that not every meaningful contribution involves adding a feature. Removing unnecessary complexity can be just as valuable when the changes are verified carefully."
+      },
+      {
+        type: "paragraph",
+        text: "The best cleanup is one where the application's users do not notice a broken feature, but the developers who maintain it have less obsolete code to work around."
+      }
+    ]
+  },
+  {
+    id: 22,
+    mileMarker: 21,
+    category: "PROJECTS",
+    title: "Why My React Search Box Was Lagging: A Lesson in Re-renders",
+    excerpt: "How state colocation, React.memo, and useMemo helped me understand where React spends time rendering and how to reduce unnecessary work.",
+    image: alpinedawnriver,
+    imageAlt: "React project setup guide cover",
+    elevation: "1,550 ft",
+    readTime: "4 MIN READ",
+    comments: 0,
+    featured: false,
+    date: "December 28, 2026",
+    slug: "react-search-performance",
+    content: [
+      {
+        type: "paragraph",
+        text: "My most recent Calico dashboard assignment involved an activity feed with hundreds of events. Typing into the search box was noticeably slow because each keystroke could trigger work throughout the component tree."
+      },
+      {
+        type: "paragraph",
+        text: "The challenge was to improve responsiveness without changing the appearance or functionality of the feed. It gave me the opportunity to use three React performance techniques together and understand the different problem each one solves."
+      },
+      {
+        type: "heading",
+        id: "first-move-the-state-closer-to-where-it-is-used",
+        text: "First, move the state closer to where it is used"
+      },
+      {
+        type: "paragraph",
+        text: "The search text was originally stored in ActivityPage. Each time the text changed, that state update caused the page to render again, along with its descendants unless React could skip their work."
+      },
+      {
+        type: "paragraph",
+        text: "I moved the search state into ActivityFeed, the component that actually needed it. This is called state colocation. Updating the search now does not, by itself, require ActivityPage to render again."
+      },
+      {
+        type: "paragraph",
+        text: "That was an important improvement, but ActivityFeed still needed to render for each keystroke. Its child rows could still perform unnecessary work."
+      },
+      {
+        type: "heading",
+        id: "second-prevent-unchanged-rows-from-rendering-unnecessarily",
+        text: "Second, prevent unchanged rows from rendering unnecessarily"
+      },
+      {
+        type: "paragraph",
+        text: "I wrapped EventRow in React.memo. This allows React to skip rendering a row when its props have not changed, although the component can still render because of its own state or context updates."
+      },
+      {
+        type: "paragraph",
+        text: "This helped connect what I had learned about JavaScript reference equality with React performance. Two objects can contain identical values and still be different objects. Passing a newly created object or function to a memoized component on every render can defeat memoization."
+      },
+      {
+        type: "paragraph",
+        text: "The feed still needs to add or remove rows as the search results change. The goal is not to stop all renders. It is to avoid repeating work for rows that remain present with unchanged props."
+      },
+      {
+        type: "heading",
+        id: "third-avoid-repeating-a-calculation-unnecessarily",
+        text: "Third, avoid repeating a calculation unnecessarily"
+      },
+      {
+        type: "paragraph",
+        text: "I also used useMemo for the filtering calculation. Filtering hundreds of events produces a new result array. If the list or search text changes, the application needs to calculate that result again."
+      },
+      {
+        type: "paragraph",
+        text: "With useMemo, React can reuse the previous result on a subsequent render when the dependencies have not changed. This is different from React.memo, which concerns component rendering."
+      },
+      {
+        type: "paragraph",
+        text: "I learned that useMemo does not make a new search query free. Each new search value still needs to be evaluated. It helps avoid repeating the same calculation when the component renders for another reason."
+      },
+      {
+        type: "heading",
+        id: "measuring-instead-of-guessing",
+        text: "Measuring instead of guessing"
+      },
+      {
+        type: "paragraph",
+        text: "I used temporary console logs to see when ActivityFeed and individual EventRow components rendered and when filtering ran. This made the otherwise invisible React work much easier to follow."
+      },
+      {
+        type: "paragraph",
+        text: "Render counts can help explain what is happening, but they are not the same as execution time. To measure responsiveness more directly, I would use the React DevTools Profiler, test the same interactions with the same data, and compare the results. Development and production conditions should not be mixed."
+      },
+      {
+        type: "heading",
+        id: "what-i-m-taking-forward",
+        text: "What I’m taking forward"
+      },
+      {
+        type: "paragraph",
+        text: "I used to reach for performance tools as a possible fix when an interface felt slow. Now I have a better way to investigate: identify where the state lives, see which components render, and determine which calculations are being repeated."
+      },
+      {
+        type: "paragraph",
+        text: "The biggest lesson was not that every component should be memoized. It was that performance improvements work best when they target a specific, measurable source of unnecessary work."
+      }
+    ]
+  },
+]
